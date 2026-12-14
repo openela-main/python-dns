@@ -12,7 +12,7 @@
 
 Name:           python-dns
 Version:        2.6.1
-Release:        3%{?dist}
+Release:        3%{?dist}.1
 Summary:        DNS toolkit for Python
 
 # The entire package is licensed with both licenses, see LICENSE file
@@ -22,6 +22,7 @@ URL:            https://www.dnspython.org
 Source0:        https://github.com/rthalley/%{pypi_name}/archive/v%{version}%{rctag}/%{pypi_name}-%{version}%{rctag}.tar.gz
 Patch1000:      1000-use-setuptools-to-build-dnspython.patch
 Patch1001:      1001-disable-tests-due-to-etc-resolv-conf.patch
+Patch1002:      1002-CVE-2026-114605-CVE-2026-128089.patch
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
@@ -95,6 +96,14 @@ pytest
 %endif
 
 %changelog
+
+* Wed Dec 2 2026 Rafael Jeffman <rjeffman@redhat.com> - 2.6.1-3.1
+- Backport fix for WKS record service bitmap memory/CPU exhaustion
+  (CVE-2026-128089)
+- Backport fix for excessive CPU use in dns.name.from_wire_parser()
+  decompression (CVE-2026-114605)
+  Resolves: RHEL-290606
+
 * Tue Aug 20 2024 Rafael Jeffman <rjeffman@redhat.com> - 2.6.1-3
 - Ensure dns.rdtypes subpackages are available
   Related: RHEL-32663
