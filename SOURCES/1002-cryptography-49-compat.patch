@@ -1,0 +1,24 @@
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -46,7 +46,7 @@
+     "trustme>=1.2.1",
+     "ty>=0.0.85",
+ ]
+-dnssec = ["cryptography>=50"]
++dnssec = ["cryptography>=49"]
+ doh = [
+     "httpcore2>=2.13",
+     "httpx2>=2.13",
+diff --git a/dns/_features.py b/dns/_features.py
+--- a/dns/_features.py
++++ b/dns/_features.py
+@@ -84,7 +84,7 @@
+ 
+ _requirements: dict[str, list[str]] = {
+     ### BEGIN generated requirements
+-    "dnssec": ["cryptography>=50"],
++    "dnssec": ["cryptography>=49"],
+     "doh": ["httpcore2>=2.13", "httpx2>=2.13", "h2>=4.4"],
+     "doq": ["aioquic>=1.3.0"],
+     "idna": ["idna>=3.7"],

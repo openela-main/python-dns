@@ -1,0 +1,66 @@
+diff --git a/pyproject.toml b/pyproject.toml
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,12 +1,11 @@
+ [build-system]
+-requires = ["uv_build>=0.9.21,<0.14.0"]
+-build-backend = "uv_build"
++requires = ["setuptools>=69.0.3"]
++build-backend = "setuptools.build_meta"
+ 
+ [project]
+ name = "dnspython"
+ description = "DNS toolkit"
+-license = "ISC"
+-license-files = ["LICENSE"]
++license = {text = "ISC"}
+ classifiers = [
+     "Development Status :: 5 - Production/Stable",
+     "Intended Audience :: Developers",
+@@ -64,34 +63,20 @@
+ documentation = "https://dnspython.readthedocs.io/en/stable/"
+ issues = "https://github.com/rthalley/dnspython/issues"
+ 
+-[tool.uv.build-backend]
+-module-name = "dns"
+-module-root = ""
+-source-include = [
+-    "dns/*.py",
+-    "dns/**/*.py",
+-    "dns/py.typed",
+-    "examples/*.txt",
+-    "examples/*.py",
+-    "tests/*.txt",
+-    "tests/*.py",
+-    "tests/*.good",
+-    "tests/example",
+-    "tests/query",
+-    "tests/resolv.conf",
+-    "tests/*.pickle",
+-    "tests/*.text",
+-    "tests/*.generic",
+-    "tests/tls/*.crt",
+-    "tests/tls/*.pem",
+-    "tests/tsigkeys/*.key",
+-    "util/**",
++[tool.setuptools]
++packages = [
++    "dns",
++    "dns.rdtypes",
++    "dns.rdtypes.ANY",
++    "dns.rdtypes.CH",
++    "dns.rdtypes.IN",
++    "dns.quic",
++    "dns.dnssecalgs",
+ ]
+-source-exclude = [
+-    ".pytest_cache",
+-    ".DS_Store",
+-]
+ 
++[tool.setuptools.package-data]
++dns = ["py.typed"]
++
+ [tool.ruff.lint]
+ select = [
+     "E",

@@ -10,7 +10,7 @@
 %endif
 
 Name:           python-dns
-Version:        2.6.1
+Version:        2.9.2
 Release:        1%{?dist}
 Summary:        DNS toolkit for Python
 
@@ -20,7 +20,9 @@ URL:            http://www.dnspython.org
 
 Source0:        https://github.com/rthalley/%{pypi_name}/archive/v%{version}%{rctag}/%{pypi_name}-%{version}%{rctag}.tar.gz
 
-Patch1001:      1000-disable-tests-due-to-etc-resolv-conf.patch
+Patch1000:      1000-use-setuptools-instead-of-uv.patch
+Patch1001:      1001-idna-3-7-compat.patch
+Patch1002:      1002-cryptography-49-compat.patch
 
 BuildArch:      noarch
 
@@ -88,6 +90,10 @@ export OPENSSL_ENABLE_SHA1_SIGNATURES=yes
 %endif
 
 %changelog
+* Mon Nov 16 2026 Rafael Jeffman <rjeffman@redhat.com> - 2.9.2-1
+- Rebase to 2.9.2
+  Resolves: RHEL-290600
+
 * Mon Jul 08 2024 Rafael Jeffman <rjeffman@redhat.com> - 2.6.1-1
 - Rebase to 2.6.1
   Resolves: RHEL-32661, RHEL-32667
